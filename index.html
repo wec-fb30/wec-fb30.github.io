@@ -1,11 +1,285 @@
-<!DOCTYPE html>
-<html lang="zh-TW">
+<!doctype html>
+<html lang="zh-Hant">
+
 <head>
-    <meta charset="UTF-8">
-    <title>我的第一個網站</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>每日出工人數 Dashboard</title>
+  <style>
+    :root {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: #0f172a;
+      background: #f8fafc
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0
+    }
+
+    .wrap {
+      max-width: 980px;
+      margin: auto;
+      padding: 24px
+    }
+
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 16px;
+      margin-bottom: 18px
+    }
+
+    .eyebrow {
+      color: #1d4ed8;
+      font-weight: 700;
+      font-size: 14px
+    }
+
+    h1 {
+      font-size: 26px;
+      margin: 3px 0
+    }
+
+    .updated,
+    .note {
+      color: #64748b;
+      font-size: 13px
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px
+    }
+
+    .card,
+    .panel {
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 2px 10px #0f172a0d
+    }
+
+    .primary {
+      background: #2563eb;
+      color: white
+    }
+
+    .label {
+      font-size: 14px;
+      opacity: .8
+    }
+
+    .big {
+      font-size: 40px;
+      font-weight: 800;
+      margin-top: 4px
+    }
+
+    .unit {
+      font-size: 16px;
+      font-weight: 500
+    }
+
+    .panel {
+      margin-top: 14px
+    }
+
+    h2 {
+      font-size: 18px;
+      margin: 0
+    }
+
+    .sub {
+      font-size: 12px;
+      color: #64748b;
+      margin: 4px 0 20px
+    }
+
+    .chart {
+      height: 280px;
+      display: flex;
+      align-items: end;
+      gap: 8px;
+      padding-top: 20px
+    }
+
+    .col {
+      height: 100%;
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: end;
+      gap: 5px
+    }
+
+    .value {
+      font-size: 11px;
+      font-weight: 700
+    }
+
+    .bar {
+      width: min(34px, 90%);
+      background: #93c5fd;
+      border-radius: 6px 6px 0 0;
+      min-height: 4px
+    }
+
+    .col:last-child .bar {
+      background: #2563eb
+    }
+
+    .date {
+      font-size: 10px;
+      color: #64748b;
+      white-space: nowrap
+    }
+
+    .error {
+      display: none;
+      margin: 14px 0;
+      padding: 12px;
+      border-radius: 10px;
+      background: #fee2e2;
+      color: #991b1b
+    }
+
+    .foot {
+      text-align: center;
+      margin-top: 15px;
+      color: #64748b;
+      font-size: 12px
+    }
+
+    @media(max-width:650px) {
+      .wrap {
+        padding: 16px
+      }
+
+      .head {
+        align-items: start;
+        flex-direction: column
+      }
+
+      .cards {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .cards .card:last-child {
+        grid-column: 1/-1
+      }
+
+      .chart {
+        gap: 3px
+      }
+
+      .date {
+        font-size: 9px;
+        transform: rotate(-45deg);
+        margin: 8px 0 4px
+      }
+
+      .value {
+        font-size: 9px
+      }
+    }
+  </style>
 </head>
+
 <body>
-    <h1>GitHub Pages 測試成功！</h1>
-    <p>這是我的第一個免費網站。</p>
+  <main class="wrap">
+    <header class="head">
+      <div>
+        <div class="eyebrow">承攬商出工資訊</div>
+        <h1>module-B 每日出工人數 dashBoard</h1>
+      </div>
+      <div id="updated" class="updated">資料載入中…</div>
+    </header>
+    <div id="error" class="error" role="alert"></div>
+    <section class="cards">
+      <article class="card primary">
+        <div class="label">今日出工人數</div>
+        <div class="big">
+          <span id="workers">--</span>
+          <span class="unit">人</span>
+        </div>
+        <div id="todayDate" class="note" style="color:#dbeafe"></div>
+      </article>
+      <article class="card">
+        <div class="label">今日回報廠商</div>
+        <div class="big">
+          <span id="vendors">--</span> 
+          <span class="unit">家</span>
+        </div>
+        <div class="note">依今日有效回報彙總</div>
+      </article>
+      <article class="card">
+        <div class="label">近 14 日平均</div>
+        <div class="big">
+          <span id="average">--</span> 
+          <span class="unit">人/日</span>
+        </div>
+        <div class="note">依每日總出工人數計算</div>
+      </article>
+    </section>
+    <section class="panel">
+      <h2>近 14 日出工趨勢</h2>
+      <div class="sub">每日總出工人數</div>
+      <div id="chart" class="chart" aria-label="近14日出工人數長條圖"></div>
+    </section>
+    <div class="foot">本頁僅顯示彙總統計資料，不包含個人資料。PoC 測試資料。</div>
+  </main>
+  <script>
+    (async () => {
+      try {
+        const r = await fetch('./workforce.json', { cache: 'no-store' }); 
+        // const r = await fetch('https://winbondoffice365.sharepoint.com/sites/FB00/FB031/ModuleB_/workforce.json', { cache: 'no-store' }); 
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        const d = await r.json(); 
+        const trend = Array.isArray(d.trend) ? d.trend.slice(-14) : [];
+        if (!d.today || !Number.isFinite(Number(d.today.workers)) || trend.length === 0) throw new Error('JSON 格式不符合預期');
+        document.querySelector('#workers').textContent = Number(d.today.workers).toLocaleString('zh-TW');       // 今日出工人數
+        document.querySelector('#vendors').textContent = Number(d.today.vendors || 0).toLocaleString('zh-TW');  // 今日回報廠商
+        document.querySelector('#todayDate').textContent = d.today.date || '';
+        document.querySelector('#updated').textContent = '最後更新：' + (d.updated || '--');                     // 最後更新
+        const nums = trend.map(x => Math.max(0, Number(x.workers) || 0)); 
+        const avg = Math.round(nums.reduce((a, b) => a + b, 0) / nums.length); 
+        document.querySelector('#average').textContent = avg.toLocaleString('zh-TW');                           // 近 14 日平均
+        const max = Math.max(...nums, 1), chart = document.querySelector('#chart');
+        trend.forEach((x, i) => { 
+          const v = nums[i], col = document.createElement('div'); 
+          col.className = 'col';
+          const value = document.createElement('div'); 
+          value.className = 'value'; 
+          value.textContent = v; 
+          const bar = document.createElement('div'); 
+          bar.className = 'bar'; 
+          bar.style.height = Math.max(4, (v / max) * 210) + 'px'; 
+          bar.title = `${x.date}: ${v} 人`; 
+          bar.setAttribute('aria-label', `${x.date} 出工 ${v} 人`); 
+          const date = document.createElement('div'); 
+          date.className = 'date'; 
+          // date.textContent = x.date; 
+          date.textContent = x.date + ' ' + x.weekday; 
+          col.append(value, bar, date); 
+          chart.appendChild(col) 
+        });
+      } catch (e) { 
+        const box = document.querySelector('#error'); 
+        box.style.display = 'block'; 
+        box.textContent = '統計資料載入失敗，請稍後再試。'; 
+        document.querySelector('#updated').textContent = '資料載入失敗'; console.error(e) 
+      }
+    })();
+  </script>
 </body>
+
 </html>
