@@ -1,0 +1,120 @@
+{
+    "updated": "2026-11-28 09:09",
+    "today": {
+        "date": "2026-11-23",
+        "workers": 29,
+        "vendors": 2
+    },
+    "trend": [
+        {
+            "date": "11/02",
+            "weekday": "一",
+            "workers": 15
+        },
+        {
+            "date": "11/03",
+            "weekday": "二",
+            "workers": 10
+        },
+        {
+            "date": "11/04",
+            "weekday": "三",
+            "workers": 16
+        },
+        {
+            "date": "11/05",
+            "weekday": "四",
+            "workers": 15
+        },
+        {
+            "date": "11/06",
+            "weekday": "五",
+            "workers": 29
+        },
+        {
+            "date": "11/07",
+            "weekday": "六",
+            "workers": 28
+        },
+        {
+            "date": "11/08",
+            "weekday": "日",
+            "workers": 3
+        },
+        {
+            "date": "11/09",
+            "weekday": "一",
+            "workers": 13
+        },
+        {
+            "date": "11/10",
+            "weekday": "二",
+            "workers": 16
+        },
+        {
+            "date": "11/11",
+            "weekday": "三",
+            "workers": 16
+        },
+        {
+            "date": "11/12",
+            "weekday": "四",
+            "workers": 15
+        },
+        {
+            "date": "11/13",
+            "weekday": "五",
+            "workers": 14
+        },
+        {
+            "date": "11/14",
+            "weekday": "六",
+            "workers": 25
+        },
+        {
+            "date": "11/15",
+            "weekday": "日",
+            "workers": 5
+        },
+        {
+            "date": "11/16",
+            "weekday": "一",
+            "workers": 25
+        },
+        {
+            "date": "11/17",
+            "weekday": "二",
+            "workers": 26
+        },
+        {
+            "date": "11/18",
+            "weekday": "三",
+            "workers": 34
+        },
+        {
+            "date": "11/19",
+            "weekday": "四",
+            "workers": 29
+        },
+        {
+            "date": "11/20",
+            "weekday": "五",
+            "workers": 32
+        },
+        {
+            "date": "11/21",
+            "weekday": "六",
+            "workers": 25
+        },
+        {
+            "date": "11/22",
+            "weekday": "日",
+            "workers": 14
+        },
+        {
+            "date": "11/23",
+            "weekday": "一",
+            "workers": 29
+        }
+    ]
+}
